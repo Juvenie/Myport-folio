@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4eee7">
+<meta name="description" content="Portfolio scolaire de Véus Juvenie, élève au Collège Catts Pressoir, curieuse des nouvelles technologies et de l'intelligence artificielle.">
+<title>Portfolio de Véus Juvenie</title>
+
+<style>
+:root{
+  --cream:#f4eee7;
+  --cream2:#e9ddd1;
+  --paper:#fffdfa;
+  --mauve:#80617f;
+  --mauve-dark:#503d58;
+  --mauve-soft:#e8dce9;
+  --rose:#bd8995;
+  --ink:#28232b;
+  --muted:#716a72;
+  --line:#ded2d9;
+  --gold:#b38a5b;
+  --shadow:0 22px 60px rgba(65,46,67,.12);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.7;
+}
+
+a{color:inherit}
+
+header{
+  position:fixed;
+  inset:0 0 auto;
+  z-index:50;
+  background:rgba(244,238,231,.93);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(128,97,127,.17);
+}
+
+nav{
+  height:76px;
+  max-width:1200px;
+  padding:0 32px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  font-weight:850;
+  letter-spacing:-.8px;
+  font-size:18px;
+  text-decoration:none;
+}
+
+.logo b{color:var(--mauve)}
+
+.nav-links{
+  display:flex;
+  gap:28px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  font-size:12px;
+  font-weight:650;
+  color:#5d5360;
+  transition:.2s;
+}
+
+.nav-links a:hover{color:var(--rose)}
+
+.menu-btn{
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+  color:var(--mauve-dark);
+  cursor:pointer;
+}
+
+.hero{
+  min-height:100vh;
+  max-width:1400px;
+  margin:auto;
+  padding:130px 7% 75px;
+  display:grid;
+  grid-template-columns:1.02fr .98fr;
+  align-items:center;
+  gap:20px;
+  overflow:hidden;
+}
+
+.hero-copy{
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow,.section-label{
+  font-size:10px;
+  letter-spacing:2.7px;
+  text-transform:uppercase;
+  color:var(--mauve);
+  font-weight:800;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:500;
+  letter-spacing:-4px;
+  font-size:clamp(60px,8vw,105px);
+  line-height:.93;
+  margin-bottom:25px;
+}
+
+.hero h1 span{color:var(--mauve)}
+
+.hero-subtitle{
+  font-family:Georgia,serif;
+  font-size:21px;
+  color:var(--mauve-dark);
+  margin-bottom:14px;
+}
+
+.hero-description{
+  max-width:540px;
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:30px;
+}
+
+.hero-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:0 0 30px;
+}
+
+.tag{
+  border:1px solid #d6c5d5;
+  background:rgba(255,253,250,.6);
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:11px;
+  color:var(--mauve-dark);
+  font-weight:650;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 20px;
+  border-radius:5px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:750;
+  transition:.25s;
+  border:1px solid var(--mauve-dark);
+}
+
+.btn-primary{
+  background:var(--mauve-dark);
+  color:white;
+}
+
+.btn-primary:hover{
+  background:var(--mauve);
+  transform:translateY(-2px);
+}
+
+.btn-outline{color:var(--mauve-dark)}
+
+.btn-outline:hover{background:var(--mauve-soft)}
+
+.hero-visual{
+  position:relative;
+  min-width:0;
+}
+
+.hero-visual:before{
+  content:"";
+  position:absolute;
+  width:75%;
+  height:75%;
+  border-radius:50%;
+  background:#e4d4e2;
+  right:6%;
+  top:13%;
+  filter:blur(2px);
+}
+
+.hero-visual img{
+  position:relative;
+  width:112%;
+  max-width:760px;
+  display:block;
+  margin-left:-3%;
+  mix-blend-mode:multiply;
+  filter:saturate(1.04);
+}
+
+.hero-note{
+  position:absolute;
+  right:3%;
+  bottom:7%;
+  background:var(--paper);
+  padding:13px 17px;
+  border-left:3px solid var(--rose);
+  box-shadow:var(--shadow);
+  font-family:Georgia,serif;
+  font-size:13px;
+  color:var(--mauve-dark);
+}
+
+section{
+  padding:96px max(7%,calc((100% - 1120px)/2));
+}
+
+.about,.skills,.certificate-section,.abilities{
+  background:var(--paper);
+}
+
+.section-title{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(35px,5vw,59px);
+  line-height:1.08;
+  letter-spacing:-1.8px;
+  font-weight:500;
+  margin-bottom:20px;
+}
+
+.section-description{
+  max-width:700px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:65px;
+  align-items:center;
+}
+
+.about-panel{
+  background:var(--cream);
+  border:1px solid var(--cream2);
+  padding:35px;
+  border-radius:8px;
+  position:relative;
+}
+
+.about-panel:after{
+  content:"";
+  position:absolute;
+  right:22px;
+  top:22px;
+  width:36px;
+  height:36px;
+  border-top:2px solid var(--rose);
+  border-right:2px solid var(--rose);
+}
+
+.about-panel h3{
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:500;
+  color:var(--mauve-dark);
+  margin-bottom:10px;
+}
+
+.about-panel p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.journey{background:var(--cream)}
+
+.journey-card{
+  margin-top:35px;
+  padding:35px;
+  background:var(--paper);
+  border:1px solid #dfd0dc;
+  border-radius:9px;
+  box-shadow:var(--shadow);
+}
+
+.journey-top{
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:38px;
+  align-items:center;
+}
+
+.journey-card small{
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--mauve);
+  font-weight:850;
+}
+
+.journey-card h3{
+  font-family:Georgia,serif;
+  font-size:31px;
+  font-weight:500;
+  margin:12px 0;
+}
+
+.journey-card p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.badge-image{
+  width:100%;
+  display:block;
+  border-radius:5px;
+  border:1px solid #e6e1dc;
+  box-shadow:0 12px 35px rgba(30,25,30,.12);
+}
+
+.badge-caption{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:11px;
+}
+
+.badge-status{
+  display:inline-block;
+  margin-top:18px;
+  background:var(--mauve-soft);
+  color:var(--mauve-dark);
+  padding:7px 12px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
+}
+
+.skills{background:var(--paper)}
+
+.skill-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:38px;
+}
+
+.skill-card{
+  padding:24px;
+  background:var(--cream);
+  border:1px solid var(--cream2);
+  border-radius:7px;
+  transition:.25s;
+}
+
+.skill-card:hover,.project-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.skill-card span,.project-card span{
+  font-size:10px;
+  font-weight:850;
+  color:var(--rose);
+  letter-spacing:1.4px;
+}
+
+.skill-card h3{
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:500;
+  color:var(--mauve-dark);
+  margin:12px 0 7px;
+}
+
+.skill-card p,.project-card p{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.projects{background:var(--cream)}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:36px;
+}
+
+.project-card{
+  padding:28px;
+  background:var(--paper);
+  border:1px solid var(--cream2);
+  border-radius:7px;
+  min-height:170px;
+  transition:.25s;
+}
+
+.project-card h3{
+  font-family:Georgia,serif;
+  font-size:22px;
+  font-weight:500;
+  color:var(--mauve-dark);
+  margin:11px 0 7px;
+}
+
+.abilities{background:var(--paper)}
+
+.ability-list{
+  max-width:850px;
+  margin-top:28px;
+}
+
+.ability{
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.ability h3{
+  font-size:13px;
+  font-weight:550;
+}
+
+.ability span{
+  font-size:9px;
+  letter-spacing:1px;
+  font-weight:850;
+  color:var(--mauve);
+  white-space:nowrap;
+}
+
+.future{
+  background:var(--mauve-dark);
+  color:white;
+  text-align:center;
+}
+
+.future .section-label{color:#e5c8d8}
+
+.future .section-title{color:white}
+
+.future p{
+  max-width:720px;
+  margin:auto;
+  color:#e9dfe7;
+  font-size:14px;
+}
+
+footer{
+  background:#29242b;
+  color:white;
+  padding:32px max(7%,calc((100% - 1120px)/2));
+  display:flex;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+footer p{
+  font-size:11px;
+  color:#d2c7d0;
+}
+
+footer h3{
+  font-size:14px;
+  letter-spacing:1px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+@media(max-width:850px){
+  .hero{
+    grid-template-columns:1fr;
+    padding-top:125px;
+  }
+
+  .hero-visual{
+    max-width:620px;
+    margin:-10px auto 0;
+  }
+
+  .hero-visual img{
+    width:100%;
+    margin:0;
+  }
+
+  .about-grid,.journey-top{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .skill-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  nav{
+    height:68px;
+    padding:0 20px;
+  }
+
+  .menu-btn{display:block}
+
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    width:100%;
+    padding:22px;
+    background:var(--cream);
+    flex-direction:column;
+    gap:16px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-links.show{display:flex}
+
+  .hero{
+    padding:112px 7% 50px;
+    gap:0;
+    min-height:auto;
+  }
+
+  .hero h1{font-size:65px}
+
+  .hero-visual img{
+    width:112%;
+    max-width:none;
+    margin-left:-6%;
+  }
+
+  .hero-note{
+    right:0;
+    bottom:1%;
+  }
+
+  section{padding:72px 7%}
+
+  .skill-grid,.project-grid{
+    grid-template-columns:1fr;
+  }
+
+  .journey-card{padding:22px}
+
+  .about-panel{padding:27px}
+
+  .ability{align-items:flex-start}
+
+  .ability h3{font-size:12px}
+
+  footer{
+    padding:28px 7%;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a class="logo" href="#accueil">VÉUS <b>J.</b></a>
+
+  <button class="menu-btn" aria-label="Ouvrir le menu"
+  aria-expanded="false" onclick="toggleMenu()">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#parcours">Mon parcours</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Réalisations</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+
+  <div class="hero-copy reveal active">
+
+    <p class="eyebrow">Portfolio de Véus Juvenie</p>
+
+    <h1>Véus<br>Juvenie<span>.</span></h1>
+
+    <p class="hero-subtitle">
+      Étudiante curieuse et passionnée par le numérique.
+    </p>
+
+    <p class="hero-description">
+      Bienvenue dans mon univers ! Je suis élève au Collège Catts Pressoir.
+      J'aime apprendre, découvrir de nouvelles idées et comprendre les
+      technologies qui transforment notre quotidien. À travers ce portfolio,
+      je vous présente mon parcours de découverte de l'intelligence artificielle.
+    </p>
+
+    <div class="hero-tags">
+      <span class="tag">Étudiante</span>
+      <span class="tag">Technologies</span>
+      <span class="tag">Intelligence artificielle</span>
+    </div>
+
+    <div class="actions">
+      <a href="#apropos" class="btn btn-primary">Découvrir mon univers</a>
+      <a href="#parcours" class="btn btn-outline">Voir mon certificat</a>
+    </div>
+
+  </div>
+
+  <div class="hero-visual reveal active">
+    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"
+    alt="Illustration artistique évoquant l'intelligence artificielle">
+
+    <div class="hero-note">
+      Curiosité · Créativité · Apprentissage
+    </div>
+  </div>
+
+</section>
+
+<section class="about" id="apropos">
+
+<div class="about-grid reveal">
+
+  <div>
+    <p class="section-label">01 — Qui suis-je ?</p>
+
+    <h2 class="section-title">
+      Une élève curieuse,<br>un monde à découvrir.
+    </h2>
+
+    <p class="section-description">
+      Je suis une étudiante du Collège Catts Pressoir.
+      J'aime apprendre, explorer de nouveaux sujets et développer
+      mes connaissances. Je crois que l'école est un espace où l'on
+      peut découvrir ses talents, construire ses idées et préparer son avenir.
+    </p>
+  </div>
+
+  <div class="about-panel">
+    <h3>Ce qui me caractérise</h3>
+
+    <p>
+      La curiosité me pousse à poser des questions et à découvrir
+      de nouveaux domaines. J'aime relever des défis, développer
+      mon esprit critique et apprendre à utiliser les outils numériques
+      de manière réfléchie.
+    </p>
+  </div>
+
+</div>
+</section>
+
+<section class="journey" id="parcours">
+
+<div class="reveal">
+
+  <p class="section-label">02 — Mon parcours numérique</p>
+
+  <h2 class="section-title">
+    Une nouvelle découverte :<br>l'intelligence artificielle.
+  </h2>
+
+  <p class="section-description">
+    J'ai suivi et terminé la formation Introduction to Modern AI
+    de Cisco Networking Academy. Cette expérience m'a permis
+    de découvrir des concepts essentiels de l'IA et de pratiquer
+    avec des applications utilisant ces technologies.
+  </p>
+
+  <div class="journey-card">
+
+    <div class="journey-top">
+
+      <div>
+
+        <small>17 DÉCEMBRE 2026 · CERTIFICAT OBTENU</small>
+
+        <h3>Introduction to Modern AI</h3>
+
+        <p>
+          Cette formation m'a initiée aux bases de l'intelligence
+          artificielle, à l'apprentissage automatique et aux modèles.
+          J'ai également découvert la vision par ordinateur,
+          la traduction automatique et les chatbots. Les activités
+          m'ont permis de pratiquer la formulation de requêtes
+          (prompts) et d'explorer différentes façons d'utiliser
+          les outils d'IA dans la vie quotidienne.
+        </p>
+
+        <span class="badge-status">
+          BADGE CISCO · VÉRIFIÉ
+        </span>
+
+        <div style="margin-top:22px">
+          <a href="https://www.netacad.com/courses/introduction-to-modern-ai?courseLang=en-US"
+          target="_blank" rel="noopener" class="btn btn-primary">
+            Consulter la formation
+          </a>
+        </div>
+
+      </div>
+
+      <div>
+
+        <img class="badge-image"
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"
+        alt="Badge Cisco Networking Academy">
+
+        <p class="badge-caption">
+          Mon badge de réussite — Cisco Networking Academy.
+          Date de délivrance : 17 décembre 2026.
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+<section class="skills" id="competences">
+
+<div class="reveal">
+
+  <p class="section-label">03 — Ce que j'ai appris</p>
+
+  <h2 class="section-title">Mes découvertes en IA.</h2>
+
+  <p class="section-description">
+    Les notions abordées dans le cours Cisco Introduction to Modern AI.
+  </p>
+
+  <div class="skill-grid">
+
+    <article class="skill-card">
+      <span>01 · CONCEPT</span>
+      <h3>Intelligence artificielle</h3>
+      <p>
+        Comprendre ce qu'est l'IA et découvrir comment elle peut
+        aider à réaliser certaines tâches.
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <span>02 · APPRENTISSAGE</span>
+      <h3>Machine Learning</h3>
+      <p>
+        Découvrir l'apprentissage automatique et le rôle des modèles
+        dans les systèmes d'IA.
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <span>03 · IMAGES</span>
+      <h3>Vision par ordinateur</h3>
+      <p>
+        Explorer comment des applications peuvent analyser des images,
+        reconnaître des objets ou modifier une photo.
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <span>04 · LANGUES</span>
+      <h3>Traduction automatique</h3>
+      <p>
+        Utiliser des outils de traduction et comprendre l'importance
+        du contexte et des nuances.
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <span>05 · DIALOGUE</span>
+      <h3>Chatbots</h3>
+      <p>
+        Découvrir les assistants conversationnels et quelques façons
+        de les utiliser pour apprendre et créer des idées.
+      </p>
+    </article>
+
+    <article class="skill-card">
+      <span>06 · COMMUNICATION</span>
+      <h3>Prompts & IA générative</h3>
+      <p>
+        Apprendre à formuler des demandes claires et découvrir
+        le vocabulaire lié à l'IA générative.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section class="projects" id="projets">
+
+<div class="reveal">
+
+  <p class="section-label">04 — Notions et réalisations</p>
+
+  <h2 class="section-title">De la théorie à la pratique.</h2>
+
+  <p class="section-description">
+    Quelques activités et usages que j'ai découverts au cours de ma formation.
+  </p>
+
+  <div class="project-grid">
+
+    <article class="project-card">
+      <span>EXPLORATION 01</span>
+      <h3>Découvrir les outils d'IA</h3>
+      <p>
+        Explorer des applications qui utilisent l'intelligence
+        artificielle pour accompagner certaines activités quotidiennes.
+      </p>
+    </article>
+
+    <article class="project-card">
+      <span>EXPLORATION 02</span>
+      <h3>Expérimenter les chatbots</h3>
+      <p>
+        Essayer différentes formulations de prompts pour obtenir
+        des réponses plus utiles et mieux adaptées à une demande.
+      </p>
+    </article>
+
+    <article class="project-card">
+      <span>EXPLORATION 03</span>
+      <h3>Comprendre les images et les langues</h3>
+      <p>
+        Découvrir la vision par ordinateur et les possibilités,
+        mais aussi les limites, de la traduction automatique.
+      </p>
+    </article>
+
+    <article class="project-card">
+      <span>RÉALISATION 04</span>
+      <h3>Créer mon portfolio</h3>
+      <p>
+        Organiser et présenter mon parcours scolaire,
+        mes centres d'intérêt et les connaissances acquises en informatique.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<section class="abilities">
+
+<div class="reveal">
+
+  <p class="section-label">05 — Mes acquis</p>
+
+  <h2 class="section-title">Aujourd'hui, je peux...</h2>
+
+  <div class="ability-list">
+
+    <div class="ability">
+      <h3>Expliquer quelques concepts fondamentaux de l'intelligence artificielle.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+    <div class="ability">
+      <h3>Présenter le rôle du Machine Learning et des modèles.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+    <div class="ability">
+      <h3>Décrire des usages de la vision par ordinateur.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+    <div class="ability">
+      <h3>Utiliser la traduction automatique en tenant compte de ses limites.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+    <div class="ability">
+      <h3>Formuler des prompts plus clairs pour interagir avec un chatbot.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+    <div class="ability">
+      <h3>Identifier des usages possibles des outils d'IA dans les apprentissages.</h3>
+      <span>ACQUIS</span>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="journey" style="background:#f0e6dc">
+
+<div class="reveal">
+
+  <p class="section-label">06 — Ma vision de l’IA</p>
+
+  <h2 class="section-title">
+    Apprendre à utiliser<br>l’IA avec discernement.
+  </h2>
+
+  <p class="section-description">
+    Cette formation m’a également fait comprendre qu’il est
+    important de garder un regard critique sur les résultats
+    proposés par les outils d’intelligence artificielle.
+    L’IA peut faciliter certaines tâches et soutenir la créativité,
+    mais elle ne remplace ni la réflexion personnelle ni la
+    vérification des informations.
+  </p>
+
+</div>
+</section>
+
+<section class="future">
+
+<div class="reveal">
+
+  <p class="section-label">07 — Pour la suite</p>
+
+  <h2 class="section-title">
+    Continuer à apprendre,<br>à créer et à progresser.
+  </h2>
+
+  <p>
+    Mon parcours est encore en construction. Je souhaite continuer
+    à développer mes connaissances, rester ouverte aux découvertes
+    et apprendre à utiliser les nouvelles technologies avec curiosité,
+    réflexion et responsabilité. À travers mes études et mes découvertes
+    numériques, je veux avancer pas à pas et donner vie à mes idées.
+  </p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+
+  <div>
+    <h3>VÉUS JUVENIE.</h3>
+    <p>Portfolio scolaire · 2026</p>
+  </div>
+
+  <p>Élève au Collège Catts Pressoir</p>
+
+  <p>© 2026 — Portfolio personnel</p>
+
+</footer>
+
+<script>
+
+function toggleMenu(){
+
+  const menu=document.getElementById('navLinks');
+  const btn=document.querySelector('.menu-btn');
+
+  menu.classList.toggle('show');
+
+  btn.setAttribute(
+    'aria-expanded',
+    menu.classList.contains('show')?'true':'false'
+  );
+}
+
+document.querySelectorAll('.nav-links a').forEach(link=>
+  link.addEventListener('click',()=>{
+
+    document.getElementById('navLinks').classList.remove('show');
+
+    document.querySelector('.menu-btn')
+    .setAttribute('aria-expanded','false');
+
+  })
+);
+
+if('IntersectionObserver' in window){
+
+  const observer=new IntersectionObserver(entries=>
+    entries.forEach(entry=>{
+
+      if(entry.isIntersecting){
+
+        entry.target.classList.add('active');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    }),{threshold:.12}
+  );
+
+  document.querySelectorAll('.reveal:not(.active)')
+  .forEach(el=>observer.observe(el));
+
+}else{
+
+  document.querySelectorAll('.reveal')
+  .forEach(el=>el.classList.add('active'));
+
+}
+
+</script>
+
+</body>
+</html>
